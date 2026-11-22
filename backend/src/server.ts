@@ -7,6 +7,7 @@ import playerRoutes from './routes/playerRoutes';
 import trainingRoutes from './routes/trainingRoutes';
 import taskRoutes from './routes/taskRoutes';
 import matchRoutes from './routes/matchRoutes';
+import playerStatRoutes from './routes/playerStatRoutes';
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use('/api/players', playerRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/matches', matchRoutes);
+app.use('/api/stats', playerStatRoutes);
 
 app.get('/', (req: Request, res: Response) => {
   res.json({ message: 'Sports Team Manager API is running' });
