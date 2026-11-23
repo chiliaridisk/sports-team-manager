@@ -8,6 +8,8 @@ import trainingRoutes from './routes/trainingRoutes';
 import taskRoutes from './routes/taskRoutes';
 import matchRoutes from './routes/matchRoutes';
 import playerStatRoutes from './routes/playerStatRoutes';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './config/swagger';
 
 const app = express();
 
@@ -19,6 +21,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/matches', matchRoutes);
 app.use('/api/stats', playerStatRoutes);
+app.use('/api-docs' , swaggerUi.serve , swaggerUi.setup(swaggerSpec));
 
 app.get('/', (req: Request, res: Response) => {
   res.json({ message: 'Sports Team Manager API is running' });
