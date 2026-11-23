@@ -1,15 +1,9 @@
 import {Request, Response} from 'express';
 import {AuthRequest} from '../middleware/authMiddleware';
 import {playerService} from '../services/playerService';
-import {HttpError} from '../services/authService';
+import { handleError } from '../utils/handleError';
 
-const handleError = (error: unknown, res: Response) => {
-    if (error instanceof HttpError) {
-        return res.status(error.statusCode).json({ message: error.message });
-    }
-    console.error(error);
-    return res.status(500).json({ message: 'Internal Server Error' });
-};
+
 
 export const playerController = {
     //get all players

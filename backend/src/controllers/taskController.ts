@@ -1,16 +1,8 @@
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import { taskService } from '../services/taskService';
-import { HttpError } from '../services/authService';
+import { handleError } from '../utils/handleError';
 
-// Αποφασίζει τι απάντηση θα πάρει ο client όταν κάτι στραβώσει
-const handleError = (error: unknown, res: Response) => {
-  if (error instanceof HttpError) {
-    return res.status(error.statusCode).json({ message: error.message });
-  }
-  console.error(error);
-  return res.status(500).json({ message: 'Internal Server Error' });
-};
 
 export const taskController = {
   // ΛΙΣΤΑ: admin όλα, παίκτης μόνο τα δικά του (το αποφασίζει το service)

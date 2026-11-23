@@ -1,15 +1,9 @@
 import {Response} from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import {playerStatService} from '../services/playerStatService';
-import {HttpError} from '../services/authService';
+import { handleError } from '../utils/handleError';
 
-const handleError = (error: unknown, res: Response) => {
-    if (error instanceof HttpError) {
-        return res.status(error.statusCode).json ({message: error.message});
-    }
-    console.error(error);
-    return res.status(500).json({message: 'Internal Server Error'});
-};
+
 
 export const playerStatController = {
   // ΣΤΑΤΙΣΤΙΚΑ ΠΑΙΚΤΗ: playerId από το URL, ποιος ρωτάει από το token

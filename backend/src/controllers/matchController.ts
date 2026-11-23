@@ -1,19 +1,10 @@
 import {Request ,Response} from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import { matchService } from '../services/matchService';
-import { HttpError } from '../services/authService';
 import { error } from 'node:console';
 import { create } from 'node:domain';
+import { handleError } from '../utils/handleError';
 
-
-//aswner client read if we have an error
-const handleError = (error: unknown , res: Response) => {
-    if (error instanceof HttpError) {
-        return res.status(error.statusCode).json({message: error.message});
-    }
-    console.error(error);
-    return res.status(500).json({message: 'Iterval server Error'});
-};
 
 export const matchController ={
     getAll: async (req: Request, res: Response) => {

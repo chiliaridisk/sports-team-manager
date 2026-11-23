@@ -1,16 +1,8 @@
 import {Request, Response} from "express";
-import {authService , HttpError} from "../services/authService";
+import {authService } from "../services/authService";
+import { handleError } from '../utils/handleError';
 
 
-const handleError = (error: unknown, res: Response) => {
-
-    if (error instanceof HttpError) {
-        return res.status(error.statusCode).json({message: error.message});
-    }
-    console.error(error);
-    return res.status(500).json({message: 'Server Error'});
-
-};
 
 export const authController = {
     // ΕΓΓΡΑΦΗ
