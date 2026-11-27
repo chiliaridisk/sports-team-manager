@@ -1,18 +1,40 @@
+import {useEffect, useState} from "react"
+import api from "../services/api"
 import PlayerCard from "../components/PlayerCard";
 
-const players = [
-  {id: 1, number: 7, name: 'Steph Cariotakis' ,position:'SG',},
-  { id: 2, number: 23, name: 'Νίκος Δημητρίου', position: 'SF' },
-  { id: 3, number: 11, name: 'Μάριος Αντωνίου', position: 'PG' },
-  { id: 4, number: 5, name: 'Δημήτρης Κωνσταντίνου', position: 'PF' },
-]
+
+type Player = {
+  _id: string
+  age: number
+  height: number
+  jerseyNumber: number
+  position: string
+  status: string
+  user: { _id: string; name: string; email: string }
+}
 
 function PlayersPage() {
+  const [players, setPlayers] = useState<Player[]>([])
+
+  useEffect(() => {
+    const loadPlayers = async () => {
+      try {
+        const response = await api.get('/players')
+        console.log('Παικτες απο backend:', response.data)
+        setPlayers(response.data)
+      } catch (error) {
+        console.error('Σφάλμα κατά τη φόρτωση των παικτών:', error)
+      }
+    }
+
+    loadPlayers()
+  }, [])
+
     return (
         <div>
             <h1>Παίκτες</h1>
              {players.map( (p) => (
-        <PlayerCard key={p.id} number={p.number} name={p.name} position={p.position} />
+        <PlayerCard key={p._id} number={p.jerseyNumber} name={p.user.name} position={p.position} height={p.height} age={p.age} status={p.status} />
       ))}
         </div>
     )

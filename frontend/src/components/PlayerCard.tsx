@@ -1,25 +1,24 @@
-import { useState } from "react"
-
-//Τι δεδομένα περιμένει ένα component
 type PlayerCardProps = {
-    number: number
-    name: string
-    position: string
+  number: number
+  name: string
+  position: string
+  height: number
+  age: number
+  status: string
 }
 
-function PlayerCard ({number , name, position}: PlayerCardProps) {
-    const [injured , setInjured] = useState(false)
-    return (
-        <div>
-            <h2>#{number}</h2>
-            <p>{name}</p>
-            <p>{position}</p>
-            <p>{injured ? 'Τραυματίας' : 'Ενεργός'}</p>
-            <button onClick={() => setInjured(!injured)}>Αλλαγή κατάστασης</button>
+function PlayerCard({ number, name, position, height, age, status }: PlayerCardProps) {
+  const statusLabel = status === 'injured' ? 'Τραυματίας' : 'Ενεργός'
 
-        </div>
-    )
-
+  return (
+    <div>
+      <h2>#{number}</h2>
+      <p>{name}</p>
+      <p>{position}</p>
+      <p>{height} εκ. · {age} ετών</p>
+      <p>{statusLabel}</p>
+    </div>
+  )
 }
 
 export default PlayerCard
