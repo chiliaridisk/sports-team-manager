@@ -2,10 +2,12 @@ import '../css/LoginPage.css'
 import React, { useState } from "react";
 import api from '../services/api'
 import {useNavigate} from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 function LoginPage() {
     //ΕΔΩ Η ΛΟΓΙΚΗ
     const navigate = useNavigate()
+    const {login} = useAuth()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
 
@@ -17,8 +19,7 @@ function LoginPage() {
                 email ,
                 password
             })
-           localStorage.setItem('token' , response.data.token)
-           localStorage.setItem('user', JSON.stringify(response.data.user))
+           login(response.data.token, response.data.user)
            navigate('/players')
         }catch (error) {
             console.log('Σφάλμα:' , error)

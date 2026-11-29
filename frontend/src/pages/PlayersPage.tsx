@@ -10,6 +10,7 @@ type Player = {
   jerseyNumber: number
   position: string
   status: string
+  photoUrl: string
   user: { _id: string; name: string; email: string }
 }
 
@@ -30,14 +31,25 @@ function PlayersPage() {
     loadPlayers()
   }, [])
 
-    return (
-        <div>
-            <h1>Παίκτες</h1>
-             {players.map( (p) => (
-        <PlayerCard key={p._id} number={p.jerseyNumber} name={p.user.name} position={p.position} height={p.height} age={p.age} status={p.status} />
-      ))}
-        </div>
-    )
+      return (
+    <div className="players-page">
+      <h1>Παίκτες</h1>
+      <div className="players-grid">
+        {players.map((p) => (
+          <PlayerCard
+            key={p._id}
+            number={p.jerseyNumber}
+            name={p.user.name}
+            position={p.position}
+            height={p.height}
+            age={p.age}
+            status={p.status}
+            photo={p.photoUrl}
+          />
+        ))}
+      </div>
+    </div>
+  )
 }
 
 export default PlayersPage

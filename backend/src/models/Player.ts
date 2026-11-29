@@ -10,6 +10,7 @@ export interface IPlayer {
     jerseyNumber: number;
     height: number;
     status: PlayerStatus;
+    photoUrl?: string;
 }
 
 const playerSchema = new Schema<IPlayer>(
@@ -27,8 +28,10 @@ const playerSchema = new Schema<IPlayer>(
     height: { type: Number, required: true, min: 120, max: 250 },
 
     status: { type: String, enum: ['active', 'injured'], default: 'active' },
+   
+    photoUrl: { type: String, default: '' },
     } ,
-    
+
     {timestamps: true}
 );
 
