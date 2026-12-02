@@ -9,10 +9,12 @@ type PlayerCardProps = {
   age: number
   status: string
   photo: string
+  onToggleStatus?: () => void
+
  
 }
 
-function PlayerCard({ number, name, position, height, age, status , photo}: PlayerCardProps) {
+function PlayerCard({ number, name, position, height, age, status , photo, onToggleStatus}: PlayerCardProps) {
   const statusLabel = status === 'injured' ? 'Τραυματίας' : 'Ενεργός'
 
   return (
@@ -27,6 +29,12 @@ function PlayerCard({ number, name, position, height, age, status , photo}: Play
     <span className={status === 'injured' ? 'badge badge-injured' : 'badge badge-active'}>
       {statusLabel}
     </span>
+
+    {onToggleStatus && (
+      <button className ="status-btn" onClick={onToggleStatus}>
+        Αλλαγή Κατάστασης
+      </button>
+    )}
 
    </div>
   )
