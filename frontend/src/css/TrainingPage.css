@@ -1,0 +1,140 @@
+.trainings-page {
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.trainings-page h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 56px;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+
+.trainings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.training-card {
+  padding: 22px;
+  background: #17191f;
+  border: 1px solid #272a33;
+  border-radius: 16px;
+}
+
+.training-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff8a4a;
+  text-transform: capitalize;
+}
+
+.training-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.training-location {
+  font-size: 14px;
+  color: #a8adba;
+  margin-top: 6px;
+}
+
+.training-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d5d8e0;
+  margin: 12px 0 0;
+}
+
+
+
+.new-btn {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0e0f12;
+  background: #ff6b1a;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.training-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+  background: #17191f;
+  border: 1px solid #272a33;
+  border-radius: 16px;
+}
+
+.training-form input,
+.training-form textarea {
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #f2f3f5;
+  background: #0e0f12;
+  border: 1px solid #333743;
+  border-radius: 10px;
+}
+
+.training-form .new-btn {
+  align-self: flex-start;
+  margin-bottom: 0;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row input {
+  flex: 1;
+}
+
+.training-form input,
+.training-form select,
+.training-form textarea {
+  color-scheme: dark;
+}
+
+.training-form select {
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #f2f3f5;
+  background: #0e0f12;
+  border: 1px solid #333743;
+  border-radius: 10px;
+}
+
+.delete-btn {
+  margin-top: 14px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff9a9a;
+  background: transparent;
+  border: 1px solid #5a2a2f;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #33161a;
+}
