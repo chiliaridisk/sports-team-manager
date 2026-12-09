@@ -4,9 +4,12 @@ import PlayersPage from './pages/PlayersPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import TrainingsPage from './pages/TrainingsPage'
 import TasksPage from './pages/TasksPage'
+import NavBar from './components/NavBar'
 
 function App() {
   return (
+<>
+    <NavBar />
     <Routes>
         <Route path='/' element={<Navigate to="/login" replace />} />
         <Route path='/players' element={<ProtectedRoute><PlayersPage /></ProtectedRoute>} />
@@ -15,6 +18,7 @@ function App() {
         <Route path='/tasks' element={<ProtectedRoute><TasksPage /></ProtectedRoute>} />
 
     </Routes>
+    </>
   )
 }
 

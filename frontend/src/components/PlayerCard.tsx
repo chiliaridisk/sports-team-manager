@@ -10,11 +10,13 @@ type PlayerCardProps = {
   status: string
   photo: string
   onToggleStatus?: () => void
+  onDelete?: () => void
+  onEdit?: () => void
 
  
 }
 
-function PlayerCard({ number, name, position, height, age, status , photo, onToggleStatus}: PlayerCardProps) {
+function PlayerCard({ number, name, position, height, age, status , photo, onToggleStatus , onDelete , onEdit}: PlayerCardProps) {
   const statusLabel = status === 'injured' ? 'Τραυματίας' : 'Ενεργός'
 
   return (
@@ -33,6 +35,18 @@ function PlayerCard({ number, name, position, height, age, status , photo, onTog
     {onToggleStatus && (
       <button className ="status-btn" onClick={onToggleStatus}>
         Αλλαγή Κατάστασης
+      </button>
+    )}
+
+    {onDelete && (
+      <button className="player-delete-btn" onClick={onDelete}>
+        Διαγραφή
+      </button>
+    )}
+
+    {onEdit && (
+      <button className="status-btn" onClick={onEdit}>
+        Επεξεργασία
       </button>
     )}
 
