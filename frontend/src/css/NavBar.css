@@ -1,15 +1,23 @@
 .navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
   padding: 12px 24px;
   background-color: #15151a;
   border-bottom: 1px solid #2a2a31;
   position: sticky;
   top: 0;
   z-index: 10;
+}
+
+/* Υπολογιστής: η μπάρα με το ☰ κρύβεται */
+.navbar-top {
+  display: none;
+}
+
+.navbar-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .navbar-links {
@@ -44,22 +52,67 @@
 /* Κινητό */
 @media (max-width: 600px) {
   .navbar {
+    padding: 10px 16px;
+  }
+
+  .navbar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+  }
+
+  .navbar-brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .navbar-toggle {
+    margin-left: auto;
+    background: #1d1d24;
+    color: #fff;
+    border: 1px solid #2a2a31;
+    border-radius: 8px;
+    font-size: 20px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+
+  /* Το μενού: πλήρης οθόνη, κρυμμένο μέχρι να ανοίξει */
+  .navbar-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
     flex-direction: column;
+    justify-content: flex-start;
     align-items: stretch;
-    gap: 10px;
-    padding: 10px 12px;
+    gap: 0;
+    padding: 90px 24px 32px;
+    background: #0f0f13;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s;
+  }
+
+  .navbar-menu-open {
+    opacity: 1;
+    visibility: visible;
   }
 
   .navbar-links {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .nav-link {
     text-align: center;
-    padding: 10px 4px;
-    font-size: 14px;
+    padding: 16px;
+    font-size: 20px;
     background: #1d1d24;
   }
 
@@ -68,10 +121,11 @@
   }
 
   .navbar-user {
+    margin-top: auto;
     justify-content: space-between;
   }
 
   .navbar-user .user-info {
-    font-size: 13px;
+    font-size: 14px;
   }
 }

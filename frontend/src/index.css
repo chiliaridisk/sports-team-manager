@@ -4,3 +4,28 @@ body {
   color: #f2f3f5;
   font-family: system-ui, sans-serif;
 }
+
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 28px !important;
+    letter-spacing: 0 !important;
+    margin: 16px 0 12px !important;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font-size: 20px !important;
+  }
+
+  .new-btn,
+  .logout-btn {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+
+  .training-form input,
+  .training-form select {
+    font-size: 16px;
+  }
+}

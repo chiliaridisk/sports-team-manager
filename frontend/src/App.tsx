@@ -4,6 +4,7 @@ import PlayersPage from './pages/PlayersPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import TrainingsPage from './pages/TrainingsPage'
 import TasksPage from './pages/TasksPage'
+import MatchesPage from './pages/MatchesPage'
 import NavBar from './components/NavBar'
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <Route path='/trainings' element={<ProtectedRoute><TrainingsPage /></ProtectedRoute>} />
         <Route path='/login' element={<LoginPage />} />
         <Route path='/tasks' element={<ProtectedRoute><TasksPage /></ProtectedRoute>} />
+        <Route path="/matches" element={<ProtectedRoute><MatchesPage /></ProtectedRoute>} />
 
     </Routes>
     </>
