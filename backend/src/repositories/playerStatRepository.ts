@@ -3,16 +3,16 @@ import { PlayerStat,IPlayerStat } from "../models/PlayerStat";
 
 //ti ferno sti thesi ton Id's
 const populateFields = [
-    {path: 'player' , select: 'jerseyNumber position'},
-    {path: 'match' , select: 'opponent date'},
+    { path: 'player', select: 'jerseyNumber position', populate: { path: 'user', select: 'name' } },
+    { path: 'match', select: 'opponent date' },
 ];
 
 export const playerStatRepository = {
     //all stats of player (recently first)
-    findByPlayer: async (playerId:string) => {
-        return PlayerStat.find({playerId: playerId})
-    .sort({createAt: -1})
-    .populate(populateFields);
+        findByPlayer: async (playerId: string) => {
+        return PlayerStat.find({ player: playerId })
+            .sort({ createdAt: -1 })
+            .populate(populateFields);
     },
 
     findByMatch: async (matchId: string) => {
