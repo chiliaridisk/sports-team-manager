@@ -1,39 +1,37 @@
-.matches-page {
-  width: 100%;
-  max-width: 1100px;
-  box-sizing: border-box;
-  padding: 24px 16px;
-}
-
-.matches-page h1 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: 56px;
-  line-height: 1;
-  margin: 0 0 16px;
-}
-
 .matches-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: 16px;
-  margin-top: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 18px;
+  margin-top: 8px;
 }
 
 .match-card {
-  background: #15151a;
-  border: 1px solid #2a2a31;
-  border-radius: 16px;
-  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-width: 0;
+  gap: 6px;
+  padding: 22px 22px 22px 28px;
 }
 
-.match-card .status-btn {
-  margin-top: 4px;
+/* Η χρωματιστή λωρίδα αριστερά: γκρι (δεν παίχτηκε), πράσινη (νίκη), κόκκινη (ήττα) */
+.match-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--line);
+}
+
+.match-card:has(.match-result-win)::after {
+  background: linear-gradient(180deg, var(--win), #13a56c);
+  box-shadow: 0 0 18px rgba(46, 229, 157, 0.55);
+}
+
+.match-card:has(.match-result-loss)::after {
+  background: linear-gradient(180deg, var(--loss), #c2253a);
+  box-shadow: 0 0 18px rgba(255, 90, 106, 0.5);
 }
 
 .match-top {
@@ -45,80 +43,87 @@
 }
 
 .match-badge {
-  font-size: 12px;
-  padding: 4px 10px;
+  padding: 4px 11px;
+  font: 600 11px var(--body);
+  letter-spacing: 0.06em;
   border-radius: 999px;
 }
 
 .match-badge-home {
-  background: #14301f;
-  color: #7ee2a0;
+  color: var(--orange-2);
+  background: rgba(255, 106, 19, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 106, 19, 0.3);
 }
 
 .match-badge-away {
-  background: #2a2a31;
-  color: #b8b8c0;
+  color: #c3c7d0;
+  background: rgba(255, 255, 255, 0.06);
 }
-
-.match-date {
-  font-size: 13px;
-  color: #b8b8c0;
-}
-
-.match-opponent {
-  font-size: 22px;
-  font-weight: 700;
-  color: #fff;
-}
-
-.match-location {
-  font-size: 14px;
-  color: #b8b8c0;
-}
-
-.match-score {
-  font-size: 32px;
-  font-weight: 700;
-  color: #ff6b1a;
-  margin-top: 4px;
-}
-
-.match-upcoming {
-  font-size: 14px;
-  color: #b8b8c0;
-  margin-top: 4px;
-}
-
-.match-edit-btn {
-  width: 100%;
-  margin-top:4px;
-  padding: 10px;
-  background: transparent;
-  color: #f2f3f5;
-  border: 1px solid #3a3a42;
-  border-radius: 14px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.match-edit-btn:hover {
-  background-color: #8ddd7448;
-}
-
 
 .match-result {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  padding: 4px 12px;
+  margin-left: auto;
+  padding: 5px 14px;
+  font: 900 italic 14px var(--head);
+  letter-spacing: 0.12em;
+  border-radius: 8px;
 }
 
 .match-result-win {
-  background-color: #14301f;
-  color: #7ee2a0
+  color: var(--win);
+  background: rgba(46, 229, 157, 0.14);
+  box-shadow: 0 0 22px -4px rgba(46, 229, 157, 0.5);
 }
 
 .match-result-loss {
-  background: #9c3030;
-  color:rgb(240, 177, 177);
+  color: var(--loss);
+  background: rgba(255, 90, 106, 0.14);
+  box-shadow: 0 0 22px -4px rgba(255, 90, 106, 0.45);
+}
+
+.match-date {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.match-opponent {
+  font-family: var(--head);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.match-location {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.match-score {
+  margin-top: 12px;
+  font-family: var(--head);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 52px;
+  line-height: 1;
+  background: linear-gradient(180deg, #fff, #ffb98a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.match-upcoming {
+  margin-top: 14px;
+  font-family: var(--head);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.match-card .match-edit-btn {
+  margin-top: 14px;
 }

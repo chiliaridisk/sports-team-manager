@@ -39,6 +39,7 @@ return (
           <NavLink to="/trainings" className="nav-link" onClick={closeMenu}>Προπονήσεις</NavLink>
           <NavLink to="/tasks" className="nav-link" onClick={closeMenu}>Tasks</NavLink>
           <NavLink to="/matches" className="nav-link" onClick={closeMenu}>Αγώνες</NavLink>
+          <NavLink to="/stats" className="nav-link" onClick={closeMenu}>Στατιστικά</NavLink>
         </div>
 
         <div className="navbar-user">

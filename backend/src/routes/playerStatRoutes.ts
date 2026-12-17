@@ -32,7 +32,7 @@ router.use(authenticate);
  *       403:
  *         description: Δεν επιτρέπεται η πρόσβαση
  */
-router.get('player/:playerId' , playerStatController.getByPlayer);
+router.get('/player/:playerId', playerStatController.getByPlayer);
 /**
  * @swagger
  * /api/stats/player/{playerId}/averages:
@@ -57,7 +57,7 @@ router.get('player/:playerId' , playerStatController.getByPlayer);
  *       403:
  *         description: Δεν επιτρέπεται η πρόσβαση
  */
-router.get('player/:playerId/averages' , playerStatController.getAverages);
+router.get('/player/:playerId/averages', playerStatController.getAverages);
 /**
  * @swagger
  * /api/stats/match/{matchId}:
@@ -82,7 +82,7 @@ router.get('player/:playerId/averages' , playerStatController.getAverages);
  *               items:
  *                 $ref: '#/components/schemas/PlayerStat'
  */
-router.get('match/:matchId' , playerStatController.getByMatch);
+router.get('/match/:matchId', playerStatController.getByMatch);
 /**
  * @swagger
  * /api/stats:

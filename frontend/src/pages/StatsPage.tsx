@@ -175,14 +175,65 @@ function StatsPage() {
         </button>
       )}
 
+      {showForm && (
+        <form className="training-form" onSubmit={handleSubmit}>
+            <select value={matchId} onChange={(e) => setMatchId(e.target.value)} required>
+                <option value="">Διάλεξε αγώνα</option>
+                {matches.map((m) => (
+              <option key={m._id} value={m._id}>
+                vs {m.opponent} · {new Date(m.date).toLocaleDateString('el-GR')}
+              </option>
+            ))}
+          </select>
 
+          <div className="form-row">
+             <input type="number" min="0" max="60" placeholder="Λεπτά" value={minutes} onChange={(e) => setMinutes(e.target.value)} required />
+            <input type="number" min="0" placeholder="Πόντοι" value={points} onChange={(e) => setPoints(e.target.value)} required />
+          </div>
 
-        </div>
+          <div className = "form-row">
+            <input type="number" min="0" placeholder="Ριμπάουντ" value={rebounds} onChange={(e) => setRebounds(e.target.value)} required />
+
+            <input type="number" min="0" placeholder="Ασίστ" value={assists} onChange={(e) => setAssists(e.target.value)} required />
+          </div>
+
+          {formError && <p className="form-error">{formError}</p>}
+
+          <button type ="submit" className="new-btn">Αποθήκευση</button>
+                
+        </form>
+      )}
+
+      <div className= "stats-list">
+        {stats.map((s) => (
+            <StatRow
+                key = {s._id}
+                opponent={s.match?.opponent ?? 'Αγώνας διαγράφηκε'}
+                date={s.match?.date ?? ''}
+                minutes={s.minutes}
+                points={s.points}
+                rebounds={s.rebounds}
+                assists={s.assists}
+                onDelete={isAdmin ? () => setDeleteId(s._id) : undefined}
+                />
+        ))}
+      </div>
+
+      {stats.length === 0 && averages && (
+        <p className="stats-empty">Δεν υπάρχουν ακόμα στατιστικά</p>
+      )}
+
+      {deleteId && (
+        <ConfirmModal
+            title="Διαγραφή στατιστικών"
+            message="Είσαι σίγουρος πως θέλεις να δια γράψεις τα στατιστικά;"
+            onConfirm={handleDelete}
+            onCancel={() => setDeleteId(null)}
+            />
+      )}
+    </div>
 
         )
-
-
-
-}
+        }
 
 export default StatsPage

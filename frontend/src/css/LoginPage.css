@@ -4,6 +4,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
+  box-sizing: border-box;
 }
 
 .login-card {
@@ -13,53 +14,76 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 36px;
-  background: #17191f;
-  border: 1px solid #272a33;
-  border-radius: 16px;
+  padding: 36px 32px;
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 40px 80px -40px rgba(255, 106, 19, 0.4);
+}
+
+/* Η μπάλα πάνω από τον τίτλο */
+.login-card::before {
+  content: '';
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ball);
+  box-shadow: 0 0 28px rgba(255, 106, 19, 0.55);
 }
 
 .login-card h1 {
   margin: 0;
-  font-size: 32px;
-  letter-spacing: 0.03em;
+  font-family: var(--head);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 44px;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .login-card label {
   font-size: 13px;
-  font-weight: 600;
-  color: #d5d8e0;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .login-card input {
+  width: 100%;
   height: 48px;
   box-sizing: border-box;
-  padding: 0 16px;
   margin-top: 8px;
-  width: 100%;
-  background: #0e0f12;
-  color: #f2f3f5;
-  border: 1px solid #333743;
-  border-radius: 10px;
-  font-size: 15px;
+  padding: 0 16px;
+  font: 500 15px var(--body);
+  color: var(--text);
+  background: #090a0c;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .login-card input:focus {
-  outline: 2px solid #ff6b1a;
-  outline-offset: 1px;
+  border-color: rgba(255, 106, 19, 0.7);
+  box-shadow: 0 0 0 4px rgba(255, 106, 19, 0.14);
 }
 
 .login-card button {
   height: 50px;
-  background: #ff6b1a;
-  color: #0e0f12;
+  font: 600 16px var(--body);
+  color: #1d0e03;
+  background: linear-gradient(180deg, var(--orange-2), var(--orange));
   border: 0;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: 700;
+  border-radius: 999px;
   cursor: pointer;
+  box-shadow: 0 8px 24px -8px rgba(255, 106, 19, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .login-card button:hover {
-  background: #ff8a4a;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -8px rgba(255, 106, 19, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.login-error {
+  text-align: center;
 }

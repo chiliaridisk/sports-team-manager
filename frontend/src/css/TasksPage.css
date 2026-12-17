@@ -1,33 +1,31 @@
-.tasks-page {
-  width: 100%;
-  box-sizing: border-box;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 32px 24px;
-}
-
-.tasks-page h1 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  font-size: 56px;
-  text-transform: uppercase;
-  margin: 0 0 24px;
-}
-
 .tasks-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .task-card {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 20px;
-  background: #17191f;
-  border: 1px solid #272a33;
-  border-radius: 16px;
+  padding: 20px 20px 20px 26px;
+}
+
+/* Λωρίδα αριστερά: κίτρινη (εκκρεμεί), πράσινη (ολοκληρώθηκε) */
+.task-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--gold), #c98a14);
+}
+
+.task-card:has(.task-check-done)::after {
+  background: linear-gradient(180deg, var(--win), #13a56c);
+  box-shadow: 0 0 18px rgba(46, 229, 157, 0.5);
 }
 
 .task-check {
@@ -39,16 +37,23 @@
   justify-content: center;
   font-size: 20px;
   font-weight: 700;
-  color: #0e0f12;
+  color: #04170f;
   background: transparent;
-  border: 2px solid #4a4f5e;
+  border: 2px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-check:hover {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 4px rgba(255, 106, 19, 0.15);
 }
 
 .task-check-done {
-  background: #4cc77a;
-  border-color: #4cc77a;
+  background: linear-gradient(180deg, #4df0ae, #13a56c);
+  border-color: transparent;
+  box-shadow: 0 0 22px -2px rgba(46, 229, 157, 0.55);
 }
 
 .task-body {
@@ -57,38 +62,55 @@
 }
 
 .task-title {
-  font-size: 18px;
-  font-weight: 600;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
 }
 
 .task-title-done {
   text-decoration: line-through;
-  color: #8c92a0;
+  color: var(--muted);
 }
 
 .task-meta {
   margin-top: 6px;
   font-size: 13px;
-  color: #a3a8b5;
+  color: var(--muted);
 }
 
 .task-desc {
   margin: 8px 0 0;
   font-size: 14px;
   line-height: 1.5;
-  color: #b4b9c6;
+  color: var(--soft);
 }
 
 .task-badge {
-  font-size: 12px;
-  font-weight: 600;
+  flex-shrink: 0;
   padding: 5px 12px;
+  font: 600 12px var(--body);
+  color: var(--gold);
+  background: rgba(242, 184, 75, 0.1);
   border-radius: 999px;
-  background: #33270f;
-  color: #f5c26b;
+  box-shadow: inset 0 0 0 1px rgba(242, 184, 75, 0.3);
 }
 
 .task-badge-done {
-  background: #10281a;
-  color: #7fd99a;
+  color: var(--win);
+  background: rgba(46, 229, 157, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(46, 229, 157, 0.3);
+}
+
+@media (max-width: 480px) {
+  .task-card {
+    gap: 12px;
+    padding: 16px 14px 16px 22px;
+  }
+
+  .task-check {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
 }
