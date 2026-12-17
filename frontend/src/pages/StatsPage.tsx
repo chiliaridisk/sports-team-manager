@@ -11,6 +11,7 @@ type PlayerOption = {
     _id: string
     jerseyNumber: number
     user: {_id: string, name: string}
+    photoUrl?: string
 }
 
 type MatchOption = {
@@ -35,6 +36,8 @@ type Stat = {
     assists : number
     match : { opponent: string; date: string} | null
 }
+
+
 
 function StatsPage() {
     const {user} = useAuth()
@@ -140,6 +143,8 @@ function StatsPage() {
             }
         }
 
+        const selectedPlayer = players.find((p) => p._id === selectedPlayerId)
+
         return (
         <div className="stats-page">
                 <h1>ΣΤΑΤΙΣΤΙΚΑ</h1>
@@ -156,7 +161,27 @@ function StatsPage() {
             </option>
           ))}
         </select>
-      )}    
+      )}
+    
+
+
+      {selectedPlayer && (
+        <div className = "stats-player">
+            {selectedPlayer.photoUrl && (
+                <img className="stats-player-photo" src={selectedPlayer.photoUrl} alt={selectedPlayer.user.name} />
+                )}
+
+        <div>
+            <div className="stats-player-name">{selectedPlayer.user.name}</div>
+             <div className="stats-player-number">{selectedPlayer.jerseyNumber}</div>
+
+
+          </div>        
+        </div>
+
+      )}
+
+
 
       {averages && (
         <div className="stats-averages" >

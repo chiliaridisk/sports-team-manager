@@ -137,3 +137,37 @@
     grid-column: 1 / -1;
   }
 }
+
+
+.stats-player {
+  display: flex;
+  align-items: center;
+  gap:16px;
+  margin: 0 0 22px;
+}
+
+.stats-player-photo {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  box-shadow: 0 0 0 3px #0d0f12, 000 5px var(--orange), 0 14px 34px rgba(255,106 ,19 , 0.35);
+}
+
+
+.stats-player-name {
+  font-family: var(--head);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.stats-player-number {
+  margin-top: 4px;
+  font: 600 13px var(--body);
+  letter-spacing: 0.13em;
+  color: var(--orange-2);
+}
