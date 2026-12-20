@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import api from '../services/api'
 import {useNavigate} from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import axios from 'axios'
 
 function LoginPage() {
     //ΕΔΩ Η ΛΟΓΙΚΗ
@@ -10,10 +11,12 @@ function LoginPage() {
     const {login} = useAuth()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+    const [error , setError] = useState('')
 
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
+        setError('')
         try {
             const response = await api.post('/auth/login' , {
                 email ,
@@ -22,7 +25,17 @@ function LoginPage() {
            login(response.data.token, response.data.user)
            navigate('/players')
         }catch (error) {
-            console.log('Σφάλμα:' , error)
+            if (axios.isAxiosError(error)) {
+              if (error.response?.status === 401) {
+                setError('Λάθος email η κωδικός')
+              } else if (!error.response) {
+                setError('Δεν ειναι δυνατή η σύνδεση με τον server')
+              } else {
+                setError ('Κάτι πήγε στραβά, δοκίμασε ξανά')
+              }
+            } else {
+              setError('Κάτι πήγε στραβά δοκίμασε ξανά')
+            }
         }
     }
     
@@ -52,6 +65,7 @@ function LoginPage() {
         />
       </div>
 
+      {error && <p className="login-error">{error}</p>}
       <button type="submit">Είσοδος</button>
     </form>
   </div>
