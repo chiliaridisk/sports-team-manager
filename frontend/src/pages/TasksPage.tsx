@@ -13,7 +13,7 @@ type Task = {
   status: 'pending' | 'done'
   dueDate?: string
   training: { _id: string; title: string; date: string } | null
-  assignedTo: { _id: string; jerseyNumber: number; position: string }
+  assignedTo: { _id: string; jerseyNumber: number; position: string; user?: { name: string } } | null
   createdBy: { _id: string; name: string }
 }
 
@@ -25,7 +25,7 @@ function TasksPage() {
     const [title, setTitle] = useState('')
     const [description, setDescription] = useState('')
     const [trainingId, setTrainingId] = useState('')
-    const [playerId, setPlayerId] = useState('')
+    const [playerIds, setPlayerIds] = useState<string[]>([])
     const [dueDate, setDueDate] = useState('')
     const [trainings, setTrainings] = useState<{ _id: string; title: string }[]>([])
     const [players, setPlayers] = useState<{ _id: string; jerseyNumber: number; user: { name: string } }[]>([])
@@ -73,20 +73,31 @@ function TasksPage() {
   }
 }
 
+
+const togglePlayer = (id:string) => {
+  setPlayerIds(playerIds.includes(id) ? playerIds.filter((p) => p !== id) : [...playerIds ,id])
+}
+
+
+
 const handleCreate = async (e: SyntheticEvent) => {
     e.preventDefault()
     try {
-        await api.post('/tasks', {
-            title,
-            description,
-            training: trainingId ,
-            assignedTo: playerId,
-            dueDate: dueDate ? new Date(dueDate).toISOString() : undefined,
-        })
+        await Promise.all (
+          playerIds.map((id) =>
+            api.post(`/tasks` , {
+              title,
+              description,
+              training: trainingId,
+              assignedTo: id,
+              dueDate: dueDate ? new Date(dueDate).toISOString() : undefined,
+          })
+        )
+      )
         setTitle('')
         setDescription('')
         setTrainingId('')
-        setPlayerId('')
+        setPlayerIds([])
         setDueDate('')
         setShowForm(false)
         loadTasks()
@@ -121,12 +132,21 @@ const handleCreate = async (e: SyntheticEvent) => {
         <option key={t._id} value={t._id}>{t.title}</option>
       ))}
     </select>
-    <select value={playerId} onChange={(e) => setPlayerId(e.target.value)} required>
-      <option value="">Διάλεξε παίκτη</option>
+      <button type="button" className="status-btn" onClick={() => setPlayerIds(players.map((p) => p._id))}>
+      Όλοι οι παίκτες
+    </button>
+    <div className="player-checks">
       {players.map((p) => (
-        <option key={p._id} value={p._id}>#{p.jerseyNumber} {p.user.name}</option>
+        <label key={p._id}>
+          <input
+            type="checkbox"
+            checked={playerIds.includes(p._id)}
+            onChange={() => togglePlayer(p._id)}
+          />
+          #{p.jerseyNumber} {p.user.name}
+        </label>
       ))}
-    </select>
+    </div>
 
      <input
       type="date"
@@ -138,7 +158,7 @@ const handleCreate = async (e: SyntheticEvent) => {
       value={description}
       onChange={(e) => setDescription(e.target.value)}
     />
-    <button type="submit" className="new-btn">Αποθήκευση</button>
+        <button type="submit" className="new-btn" disabled={playerIds.length === 0}>Αποθήκευση</button>
   </form>
     )}
 
@@ -155,6 +175,7 @@ const handleCreate = async (e: SyntheticEvent) => {
           dueDate={t.dueDate}
           status={t.status}
           onToggle={() => handleToggle(t)}
+          assignee={user?.role === 'admin' && t.assignedTo ? `#${t.assignedTo.jerseyNumber} ${t.assignedTo.user?.name ?? ''}` : undefined}
         />
       ))}
     </div>

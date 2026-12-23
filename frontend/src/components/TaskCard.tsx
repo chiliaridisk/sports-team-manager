@@ -6,17 +6,18 @@ type TaskCardProps = {
   trainingTitle?: string
   dueDate?: string
   status: 'pending' | 'done'
+  assignee?: string
   onToggle: () => void
 }
 
-function TaskCard({ title, description, trainingTitle, dueDate, status, onToggle }: TaskCardProps) {
+function TaskCard({ title, description, trainingTitle, dueDate, status, assignee, onToggle }: TaskCardProps) {
   const done = status === 'done'
 
   const due = dueDate
     ? new Date(dueDate).toLocaleDateString('el-GR', { day: 'numeric', month: 'long' })
     : null
 
-  const meta = [trainingTitle, due ? `προθεσμία ${due}` : null].filter(Boolean).join(' · ')
+  const meta = [assignee , trainingTitle, due ? `προθεσμία ${due}` : null].filter(Boolean).join(' · ')
 
   return (
     <div className="task-card">

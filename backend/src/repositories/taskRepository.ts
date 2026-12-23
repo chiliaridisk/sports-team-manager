@@ -1,8 +1,9 @@
+import { populate } from 'dotenv';
 import {Task , ITask} from '../models/Task';
 
 const populateFields = [
     {path: 'training' , select: 'title date'},
-    {path: 'assignedTo' , select: 'jerseyNumber position'},
+    {path: 'assignedTo' , select: 'jerseyNumber position user', populate: {path:'user' , select: 'name'}},
     {path: 'createdBy' , select: 'name'},
 ];
 
