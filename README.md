@@ -4,6 +4,10 @@
 
 ## Live
 
+## Λογαριασμοί δοκιμής
+| Admin (προπονητής) | test@test.com | 123456 |
+| Player (παίκτης) | giannisantento@gmail.com | giannis12345 |
+
 - Frontend: https://sports-team-manager-bay.vercel.app
 - Backend API: https://sports-team-manager.onrender.com/api
 - Swagger (τεκμηρίωση API): https://sports-team-manager.onrender.com/api-docs
