@@ -28,6 +28,7 @@ function TasksPage() {
     const [playerIds, setPlayerIds] = useState<string[]>([])
     const [dueDate, setDueDate] = useState('')
     const [trainings, setTrainings] = useState<{ _id: string; title: string }[]>([])
+    const [editingId , setEditingId] = useState<string | null>(null)
     const [players, setPlayers] = useState<{ _id: string; jerseyNumber: number; user: { name: string } }[]>([])
 
      const loadTasks = async () => {
@@ -83,27 +84,50 @@ const togglePlayer = (id:string) => {
 const handleCreate = async (e: SyntheticEvent) => {
     e.preventDefault()
     try {
-        await Promise.all (
-          playerIds.map((id) =>
-            api.post(`/tasks` , {
-              title,
-              description,
-              training: trainingId,
-              assignedTo: id,
-              dueDate: dueDate ? new Date(dueDate).toISOString() : undefined,
+        if (editingId) {
+          await api.put(`/tasks/${editingId}` , {
+            title,
+            description,
+            dueDate: dueDate ? new Date(dueDate).toISOString() : undefined,
+
           })
-        )
-      )
-        setTitle('')
-        setDescription('')
-        setTrainingId('')
-        setPlayerIds([])
-        setDueDate('')
-        setShowForm(false)
+        } else {
+          await Promise.all(
+            playerIds.map((id) =>
+              api.post(`/tasks` , {
+                title,
+                description,
+                training: trainingId,
+                assignedTo: id,
+                dueDate: dueDate ? new Date(dueDate).toISOString() : undefined,
+              })
+          )
+          )
+        }
+
+        resetForm()
         loadTasks()
-    } catch (error) {
-        console.error('Σφάλμα κατά τη δημιουργία task:', error) 
-    }
+} catch (error) {
+  console.error('Σφάλμα κατα την αποθηκευση του task' , error)
+}
+}
+
+const resetForm = () => {
+  setTitle('')
+    setDescription('')
+    setTrainingId('')
+    setPlayerIds([])
+    setDueDate('')
+    setEditingId(null)
+    setShowForm(false)
+}
+
+const handleEdit = (task: Task) => {
+   setEditingId(task._id)
+    setTitle(task.title)
+    setDescription(task.description ?? '')
+    setDueDate(task.dueDate ? task.dueDate.slice(0, 10) : '')
+    setShowForm(true)
 }
 
 
@@ -112,7 +136,7 @@ const handleCreate = async (e: SyntheticEvent) => {
     <h1>Tasks</h1>
 
     {user?.role === 'admin' && (
-      <button className="new-btn" onClick={() => setShowForm(!showForm)}>
+      <button className="new-btn" onClick={() => (showForm ? resetForm() : setShowForm(true))}>
         {showForm ? 'Ακύρωση' : 'Νέο Task'}
       </button>
     )}
@@ -126,27 +150,31 @@ const handleCreate = async (e: SyntheticEvent) => {
       required
     />
 
-    <select value={trainingId} onChange={(e) => setTrainingId(e.target.value)} required>
-      <option value="">Διάλεξε προπόνηση</option>
-      {trainings.map((t) => (
-        <option key={t._id} value={t._id}>{t.title}</option>
-      ))}
-    </select>
-      <button type="button" className="status-btn" onClick={() => setPlayerIds(players.map((p) => p._id))}>
-      Όλοι οι παίκτες
-    </button>
-    <div className="player-checks">
-      {players.map((p) => (
-        <label key={p._id}>
-          <input
-            type="checkbox"
-            checked={playerIds.includes(p._id)}
-            onChange={() => togglePlayer(p._id)}
-          />
-          #{p.jerseyNumber} {p.user.name}
-        </label>
-      ))}
-    </div>
+          {!editingId && (
+      <>
+        <select value={trainingId} onChange={(e) => setTrainingId(e.target.value)} required>
+          <option value="">Διάλεξε προπόνηση</option>
+          {trainings.map((t) => (
+            <option key={t._id} value={t._id}>{t.title}</option>
+          ))}
+        </select>
+        <button type="button" className="status-btn" onClick={() => setPlayerIds(players.map((p) => p._id))}>
+          Όλοι οι παίκτες
+        </button>
+        <div className="player-checks">
+          {players.map((p) => (
+            <label key={p._id}>
+              <input
+                type="checkbox"
+                checked={playerIds.includes(p._id)}
+                onChange={() => togglePlayer(p._id)}
+              />
+              #{p.jerseyNumber} {p.user.name}
+            </label>
+          ))}
+        </div>
+      </>
+    )}
 
      <input
       type="date"
@@ -158,7 +186,9 @@ const handleCreate = async (e: SyntheticEvent) => {
       value={description}
       onChange={(e) => setDescription(e.target.value)}
     />
-        <button type="submit" className="new-btn" disabled={playerIds.length === 0}>Αποθήκευση</button>
+        <button type="submit" className="new-btn" disabled={!editingId && playerIds.length === 0}>
+          {editingId ? 'Αποθήκευση αλλαγών' : 'Αποθήκευση'}
+          </button>
   </form>
     )}
 
@@ -175,6 +205,7 @@ const handleCreate = async (e: SyntheticEvent) => {
           dueDate={t.dueDate}
           status={t.status}
           onToggle={() => handleToggle(t)}
+          onEdit={user?.role === 'admin' ? () => handleEdit(t) : undefined}
           assignee={user?.role === 'admin' && t.assignedTo ? `#${t.assignedTo.jerseyNumber} ${t.assignedTo.user?.name ?? ''}` : undefined}
         />
       ))}

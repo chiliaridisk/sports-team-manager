@@ -133,3 +133,23 @@
 .player-checks input {
   width: auto;
 }
+
+
+.task-edit {
+  position: static;
+  background: transparent;
+   border: 1px solid rgba(255, 255, 255, 0.18);
+   color: var(--soft);
+   border-radius: 999px;
+   padding: 4px 12px;
+   font-size: 12px;
+   cursor: pointer;
+   margin-left: 10px;
+   flex-shrink: 0;
+}
+
+.task-edit :hover {
+  color: var(--orange);
+  border-color: var(--orange);
+
+}

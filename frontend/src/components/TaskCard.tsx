@@ -7,10 +7,11 @@ type TaskCardProps = {
   dueDate?: string
   status: 'pending' | 'done'
   assignee?: string
+  onEdit?: () => void
   onToggle: () => void
 }
 
-function TaskCard({ title, description, trainingTitle, dueDate, status, assignee, onToggle }: TaskCardProps) {
+function TaskCard({ title, description, trainingTitle, dueDate, status, assignee, onEdit , onToggle }: TaskCardProps) {
   const done = status === 'done'
 
   const due = dueDate
@@ -37,6 +38,10 @@ function TaskCard({ title, description, trainingTitle, dueDate, status, assignee
       <span className={done ? 'task-badge task-badge-done' : 'task-badge'}>
         {done ? 'Έγινε' : 'Εκκρεμεί'}
       </span>
+
+      {onEdit && (
+        <button type="button" className= "task-edit" onClick={onEdit}>Επεξεργασία</button>
+      )}
     </div>
   )
 }
